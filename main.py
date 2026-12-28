@@ -3,6 +3,14 @@ from pathlib import Path
 
 from menu import print_status_table, run_interactive_menu
 from registry import discover_tools
+import sys
+
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
 
 
 def build_parser() -> argparse.ArgumentParser:
